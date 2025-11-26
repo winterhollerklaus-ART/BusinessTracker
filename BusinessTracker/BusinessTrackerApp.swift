@@ -1,17 +1,20 @@
-//
-//  BusinessTrackerApp.swift
-//  BusinessTracker
-//
-//  Created by Klaus Winterholler on 26.11.25.
-//
-
 import SwiftUI
+import SwiftData
 
 @main
-struct BusinessTrackerApp: App {
+struct BizCommanderApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
+        .modelContainer(for: [
+            Project.self,
+            Task.self,
+            Note.self,
+            Transaction.self,
+            Subscription.self,
+            BusinessEvent.self,
+            AppSettings.self
+        ])
     }
 }
